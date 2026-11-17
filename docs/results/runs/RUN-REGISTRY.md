@@ -15,7 +15,7 @@ Examples include `E3-r01-primary` and `E3-r02-e6-stratified`. An E6 rerun keeps 
 | Run ID | Experiment | Purpose | Parent run | Status | Results record |
 | --- | --- | --- | --- | --- | --- |
 | `E3-r01-primary` | E3 | Primary structural convergence analysis | — | complete | [run record](E3-r01-primary.md) |
-| `E4-r01-primary` | E4 | Primary phrasing convergence analysis | — | planned | [run record](E4-r01-primary.md) |
+| `E4-r01-primary` | E4 | Primary phrasing convergence analysis | — | complete | [run record](E4-r01-primary.md) |
 | `E5-r01-primary` | E5 | Primary topic coverage and semantic-diversity analysis | — | planned | [run record](E5-r01-primary.md) |
 
 The E6-triggered reruns will receive new IDs when E6 is approved and scheduled, for example `E3-r02-e6-stratified`, `E4-r02-e6-stratified`, and `E5-r02-e6-stratified`. They will record the corresponding primary run as `Parent run` and will never overwrite it.
