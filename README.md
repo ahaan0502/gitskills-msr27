@@ -11,7 +11,7 @@ The workflow is deliberately staged:
 - E0 establishes the dataset snapshot, parser parity, date-coverage audit, distinct-content table, and reusable repository/content signals.
 - E1 measures the natural-language distribution of descriptions, body prose, and paragraphs, including cohort, copy-frequency, and repository-flag sensitivities.
 - E2 estimates explicit agent authorship and maintenance signals, separately for creation and later observed events, with history-coverage and repository-concentration sensitivities.
-- E3-E6 are reserved for the later project-plan analyses of skill structure, reuse/convergence, phrasing or semantic patterns, and repository/integration effects. They have not been started.
+- E3 and E4 are complete primary analyses; E5 is planned and E6 remains reserved for the project-plan integration analysis and stratified reruns.
 
 ## Research questions
 
@@ -85,9 +85,9 @@ The parser implementation is in `src/gitskills/parse.py`, configuration is in `s
 | E0 - data preparation | Complete | [methodology](docs/experiments/E0.md), [results](docs/results/E0-results.md) |
 | E1 - natural-language distribution | Complete | [methodology](docs/experiments/E1.md), [results](docs/results/E1-results.md) |
 | E2 - agent authorship and maintenance | Complete with empirical-upper-bound limitation | [methodology](docs/experiments/E2.md), [results](docs/results/E2-results.md) |
-| E3 | Not started | [methodology](docs/experiments/E3.md), [results](docs/results/E3-results.md) |
-| E4 | Not started | [methodology](docs/experiments/E4.md), [results](docs/results/E4-results.md) |
-| E5 | Not started | [methodology](docs/experiments/E5.md), [results](docs/results/E5-results.md) |
+| E3 | Complete | [methodology](docs/experiments/E3.md), [results](docs/results/E3-results.md) |
+| E4 | Complete | [methodology](docs/experiments/E4.md), [results](docs/results/E4-results.md) |
+| E5 | Primary body-prose analysis complete; deferred sensitivities documented | [methodology](docs/experiments/E5.md), [results](docs/results/E5-results.md) |
 | E6 | Not started | [methodology](docs/experiments/E6.md), [results](docs/results/E6-results.md) |
 
 ## Setup and reproducibility
