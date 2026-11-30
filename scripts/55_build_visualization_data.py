@@ -26,7 +26,7 @@ def numeric(rows: list[dict[str, object]], fields: tuple[str, ...]) -> list[dict
             if key in fields:
                 try: item[key] = float(value) if "." in value else int(value)
                 except (ValueError, TypeError): item[key] = value
-            elif key in ("cohort", "left_cohort", "right_cohort", "location_class", "dimension", "unit", "language", "metric", "sensitivity", "population", "growth_category", "bound", "signal", "experiment", "outcome", "direction", "term_family"):
+            elif key in ("cohort", "stratum", "left_cohort", "right_cohort", "location_class", "dimension", "unit", "language", "metric", "sensitivity", "population", "growth_category", "bound", "signal", "experiment", "outcome", "direction", "term_family"):
                 item[key] = value
         out.append(item)
     return out
@@ -52,8 +52,12 @@ def main() -> None:
         "cohort_language": numeric(csv_rows(ROOT / "e1_cohort_language_shares.csv"), ("n_observations", "n_distinct_skills", "denominator", "unknown_observations", "share", "unknown_share")),
         "agreement": numeric(csv_rows(ROOT / "e1_description_body_agreement.csv"), ("n_units", "both_detected", "agreed", "agreement_rate", "rate")),
     }
+    e2_cohort_shares = numeric(csv_rows(ROOT / "e2_step6_summary.csv"), ("n_total", "n_history", "n_unknown_history", "creation_positive", "maintenance_positive", "creation_share_history", "creation_share_all", "maintenance_share_history", "maintenance_share_all", "maintenance_any_share_history", "maintenance_any_share_all"))
+    for row in e2_cohort_shares:
+        if row.get("dimension") == "cohort":
+            row["cohort"] = row.pop("stratum", None)
     data["e2"] = {
-        "cohort_shares": numeric(csv_rows(ROOT / "e2_step6_summary.csv"), ("n_total", "n_history", "n_unknown_history", "creation_positive", "maintenance_positive", "creation_share_history", "creation_share_all", "maintenance_share_history", "maintenance_share_all", "maintenance_any_share_history", "maintenance_any_share_all")),
+        "cohort_shares": e2_cohort_shares,
         "final_range": numeric(csv_rows(ROOT / "e2_step8_final_range.csv"), ("n", "denominator_history", "share_history")),
     }
     data["e3"] = {
@@ -94,6 +98,15 @@ def main() -> None:
         "topic_growth": parquet_rows(ROOT / "runs/E5-r01-primary/step7_topic_growth/topic_growth.parquet", "SELECT growth_category, COUNT(*) AS cluster_count FROM read_parquet('{path}') GROUP BY growth_category ORDER BY growth_category"),
     }
     data["e6"] = json.loads((ROOT / "runs/E6-r01-integration/step7_integration/summary.json").read_text(encoding="utf-8"))
+    required = {
+        "e0.monthly_cohorts": data["e0"]["monthly_cohorts"], "e1.overall_language": data["e1"]["overall_language"],
+        "e2.overall": [r for r in data["e2"]["cohort_shares"] if r.get("dimension") == "overall"],
+        "e2.cohort_labels": [r for r in data["e2"]["cohort_shares"] if r.get("dimension") == "cohort" and r.get("cohort")],
+        "e3.cohort_summary": data["e3"]["cohort_summary"], "e4.cohort_lexical": data["e4"]["cohort_lexical"],
+        "e5.cohort_concentration": data["e5"]["cohort_concentration"], "e6.experiments": data["e6"]["experiments"],
+    }
+    missing = [name for name, value in required.items() if not value]
+    if missing: raise SystemExit("missing visualization inputs: " + ", ".join(missing))
     (OUT / "figures.json").write_text(json.dumps(data, indent=2, default=str) + "\n", encoding="utf-8")
     print(f"wrote {OUT / 'figures.json'}")
 

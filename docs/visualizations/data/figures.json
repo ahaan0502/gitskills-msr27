@@ -15113,6 +15113,7 @@
     "cohort_shares": [
       {
         "dimension": "overall",
+        "stratum": "all",
         "n_total": 1877981,
         "n_history": 458137,
         "n_unknown_history": 1419844,
@@ -15137,7 +15138,8 @@
         "maintenance_share_history": 0.35968379446640314,
         "maintenance_share_all": 0.35968379446640314,
         "maintenance_any_share_history": 0.3960474308300395,
-        "maintenance_any_share_all": 0.3960474308300395
+        "maintenance_any_share_all": 0.3960474308300395,
+        "cohort": "2025-10"
       },
       {
         "dimension": "cohort",
@@ -15151,7 +15153,8 @@
         "maintenance_share_history": 0.40721073225265514,
         "maintenance_share_all": 0.40721073225265514,
         "maintenance_any_share_history": 0.4547233091112353,
-        "maintenance_any_share_all": 0.4547233091112353
+        "maintenance_any_share_all": 0.4547233091112353,
+        "cohort": "2025-11"
       },
       {
         "dimension": "cohort",
@@ -15165,7 +15168,8 @@
         "maintenance_share_history": 0.40680272108843535,
         "maintenance_share_all": 0.40680272108843535,
         "maintenance_any_share_history": 0.4507936507936508,
-        "maintenance_any_share_all": 0.4507936507936508
+        "maintenance_any_share_all": 0.4507936507936508,
+        "cohort": "2025-12"
       },
       {
         "dimension": "cohort",
@@ -15179,7 +15183,8 @@
         "maintenance_share_history": 0.3697772253561526,
         "maintenance_share_all": 0.3697772253561526,
         "maintenance_any_share_history": 0.4136150683621761,
-        "maintenance_any_share_all": 0.4136150683621761
+        "maintenance_any_share_all": 0.4136150683621761,
+        "cohort": "2026-01"
       },
       {
         "dimension": "cohort",
@@ -15193,7 +15198,8 @@
         "maintenance_share_history": 0.29504001299914695,
         "maintenance_share_all": 0.29504001299914695,
         "maintenance_any_share_history": 0.3316204249096153,
-        "maintenance_any_share_all": 0.3316204249096153
+        "maintenance_any_share_all": 0.3316204249096153,
+        "cohort": "2026-02"
       },
       {
         "dimension": "cohort",
@@ -15207,7 +15213,8 @@
         "maintenance_share_history": 0.30480010185892537,
         "maintenance_share_all": 0.30480010185892537,
         "maintenance_any_share_history": 0.3404634581105169,
-        "maintenance_any_share_all": 0.3404634581105169
+        "maintenance_any_share_all": 0.3404634581105169,
+        "cohort": "2026-03"
       },
       {
         "dimension": "cohort",
@@ -15221,7 +15228,8 @@
         "maintenance_share_history": 0.3215364849753753,
         "maintenance_share_all": 0.3215364849753753,
         "maintenance_any_share_history": 0.35315600390188195,
-        "maintenance_any_share_all": 0.35315600390188195
+        "maintenance_any_share_all": 0.35315600390188195,
+        "cohort": "2026-04"
       },
       {
         "dimension": "cohort",
@@ -15235,7 +15243,8 @@
         "maintenance_share_history": 0.32338210401836437,
         "maintenance_share_all": 0.32338210401836437,
         "maintenance_any_share_history": 0.3502678136666126,
-        "maintenance_any_share_all": 0.3502678136666126
+        "maintenance_any_share_all": 0.3502678136666126,
+        "cohort": "2026-05"
       },
       {
         "dimension": "cohort",
@@ -15249,7 +15258,8 @@
         "maintenance_share_history": 0.3547026964067323,
         "maintenance_share_all": 0.3547026964067323,
         "maintenance_any_share_history": 0.3858948226661231,
-        "maintenance_any_share_all": 0.3858948226661231
+        "maintenance_any_share_all": 0.3858948226661231,
+        "cohort": "2026-06"
       },
       {
         "dimension": "cohort",
@@ -15263,7 +15273,8 @@
         "maintenance_share_history": 0.41369047619047616,
         "maintenance_share_all": 0.41369047619047616,
         "maintenance_any_share_history": 0.4352198540706605,
-        "maintenance_any_share_all": 0.4352198540706605
+        "maintenance_any_share_all": 0.4352198540706605,
+        "cohort": "2026-07"
       },
       {
         "dimension": "cohort",
@@ -15277,10 +15288,12 @@
         "maintenance_share_history": 0.02631578947368421,
         "maintenance_share_all": 2.816909343406601e-06,
         "maintenance_any_share_history": 0.039473684210526314,
-        "maintenance_any_share_all": 4.2253640151099015e-06
+        "maintenance_any_share_all": 4.2253640151099015e-06,
+        "cohort": "other_or_undated"
       },
       {
         "dimension": "language",
+        "stratum": "af",
         "n_total": 1,
         "n_history": 0,
         "n_unknown_history": 1,
@@ -15295,6 +15308,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ar",
         "n_total": 1573,
         "n_history": 281,
         "n_unknown_history": 1292,
@@ -15309,6 +15323,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "az",
         "n_total": 3,
         "n_history": 0,
         "n_unknown_history": 3,
@@ -15323,6 +15338,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "bg",
         "n_total": 13,
         "n_history": 1,
         "n_unknown_history": 12,
@@ -15337,6 +15353,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "bn",
         "n_total": 4,
         "n_history": 0,
         "n_unknown_history": 4,
@@ -15351,6 +15368,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "bs",
         "n_total": 12,
         "n_history": 2,
         "n_unknown_history": 10,
@@ -15365,6 +15383,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ca",
         "n_total": 159,
         "n_history": 22,
         "n_unknown_history": 137,
@@ -15379,6 +15398,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "cs",
         "n_total": 305,
         "n_history": 126,
         "n_unknown_history": 179,
@@ -15393,6 +15413,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "cy",
         "n_total": 19,
         "n_history": 2,
         "n_unknown_history": 17,
@@ -15407,6 +15428,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "da",
         "n_total": 133,
         "n_history": 46,
         "n_unknown_history": 87,
@@ -15421,6 +15443,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "de",
         "n_total": 28348,
         "n_history": 4351,
         "n_unknown_history": 23997,
@@ -15435,6 +15458,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "el",
         "n_total": 21,
         "n_history": 7,
         "n_unknown_history": 14,
@@ -15449,6 +15473,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "en",
         "n_total": 1572984,
         "n_history": 378947,
         "n_unknown_history": 1194037,
@@ -15463,6 +15488,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "eo",
         "n_total": 57,
         "n_history": 18,
         "n_unknown_history": 39,
@@ -15477,6 +15503,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "es",
         "n_total": 14540,
         "n_history": 3861,
         "n_unknown_history": 10679,
@@ -15491,6 +15518,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "et",
         "n_total": 17,
         "n_history": 7,
         "n_unknown_history": 10,
@@ -15505,6 +15533,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "eu",
         "n_total": 4,
         "n_history": 0,
         "n_unknown_history": 4,
@@ -15519,6 +15548,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "fa",
         "n_total": 26,
         "n_history": 3,
         "n_unknown_history": 23,
@@ -15533,6 +15563,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "fi",
         "n_total": 132,
         "n_history": 32,
         "n_unknown_history": 100,
@@ -15547,6 +15578,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "fr",
         "n_total": 6545,
         "n_history": 2168,
         "n_unknown_history": 4377,
@@ -15561,6 +15593,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "he",
         "n_total": 167,
         "n_history": 73,
         "n_unknown_history": 94,
@@ -15575,6 +15608,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "hi",
         "n_total": 15,
         "n_history": 1,
         "n_unknown_history": 14,
@@ -15589,6 +15623,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "hr",
         "n_total": 50,
         "n_history": 14,
         "n_unknown_history": 36,
@@ -15603,6 +15638,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "hu",
         "n_total": 64,
         "n_history": 24,
         "n_unknown_history": 40,
@@ -15617,6 +15653,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "id",
         "n_total": 712,
         "n_history": 192,
         "n_unknown_history": 520,
@@ -15631,6 +15668,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "is",
         "n_total": 4,
         "n_history": 0,
         "n_unknown_history": 4,
@@ -15645,6 +15683,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "it",
         "n_total": 1140,
         "n_history": 276,
         "n_unknown_history": 864,
@@ -15659,6 +15698,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ja",
         "n_total": 30362,
         "n_history": 12208,
         "n_unknown_history": 18154,
@@ -15673,6 +15713,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "kk",
         "n_total": 3,
         "n_history": 1,
         "n_unknown_history": 2,
@@ -15687,6 +15728,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ko",
         "n_total": 17888,
         "n_history": 7888,
         "n_unknown_history": 10000,
@@ -15701,6 +15743,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "la",
         "n_total": 452,
         "n_history": 69,
         "n_unknown_history": 383,
@@ -15715,6 +15758,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "lg",
         "n_total": 1,
         "n_history": 0,
         "n_unknown_history": 1,
@@ -15729,6 +15773,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "lt",
         "n_total": 10,
         "n_history": 5,
         "n_unknown_history": 5,
@@ -15743,6 +15788,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "lv",
         "n_total": 6,
         "n_history": 0,
         "n_unknown_history": 6,
@@ -15757,6 +15803,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "mi",
         "n_total": 10,
         "n_history": 1,
         "n_unknown_history": 9,
@@ -15771,6 +15818,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "mr",
         "n_total": 4,
         "n_history": 0,
         "n_unknown_history": 4,
@@ -15785,6 +15833,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ms",
         "n_total": 4,
         "n_history": 0,
         "n_unknown_history": 4,
@@ -15799,6 +15848,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "nb",
         "n_total": 269,
         "n_history": 72,
         "n_unknown_history": 197,
@@ -15813,6 +15863,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "nl",
         "n_total": 659,
         "n_history": 235,
         "n_unknown_history": 424,
@@ -15827,6 +15878,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "nn",
         "n_total": 22,
         "n_history": 1,
         "n_unknown_history": 21,
@@ -15841,6 +15893,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "pa",
         "n_total": 3,
         "n_history": 0,
         "n_unknown_history": 3,
@@ -15855,6 +15908,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "pl",
         "n_total": 878,
         "n_history": 295,
         "n_unknown_history": 583,
@@ -15869,6 +15923,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "pt",
         "n_total": 17913,
         "n_history": 4951,
         "n_unknown_history": 12962,
@@ -15883,6 +15938,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ro",
         "n_total": 133,
         "n_history": 27,
         "n_unknown_history": 106,
@@ -15897,6 +15953,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ru",
         "n_total": 4667,
         "n_history": 1546,
         "n_unknown_history": 3121,
@@ -15911,6 +15968,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "sk",
         "n_total": 52,
         "n_history": 15,
         "n_unknown_history": 37,
@@ -15925,6 +15983,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "sl",
         "n_total": 6,
         "n_history": 3,
         "n_unknown_history": 3,
@@ -15939,6 +15998,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "sn",
         "n_total": 9,
         "n_history": 3,
         "n_unknown_history": 6,
@@ -15953,6 +16013,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "so",
         "n_total": 2,
         "n_history": 0,
         "n_unknown_history": 2,
@@ -15967,6 +16028,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "sq",
         "n_total": 5,
         "n_history": 0,
         "n_unknown_history": 5,
@@ -15981,6 +16043,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "sr",
         "n_total": 6,
         "n_history": 0,
         "n_unknown_history": 6,
@@ -15995,6 +16058,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "st",
         "n_total": 4,
         "n_history": 1,
         "n_unknown_history": 3,
@@ -16009,6 +16073,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "sv",
         "n_total": 222,
         "n_history": 73,
         "n_unknown_history": 149,
@@ -16023,6 +16088,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "sw",
         "n_total": 8,
         "n_history": 1,
         "n_unknown_history": 7,
@@ -16037,6 +16103,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ta",
         "n_total": 2,
         "n_history": 0,
         "n_unknown_history": 2,
@@ -16051,6 +16118,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "te",
         "n_total": 3,
         "n_history": 0,
         "n_unknown_history": 3,
@@ -16065,6 +16133,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "th",
         "n_total": 482,
         "n_history": 65,
         "n_unknown_history": 417,
@@ -16079,6 +16148,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "tl",
         "n_total": 912,
         "n_history": 333,
         "n_unknown_history": 579,
@@ -16093,6 +16163,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "tn",
         "n_total": 2,
         "n_history": 1,
         "n_unknown_history": 1,
@@ -16107,6 +16178,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "tr",
         "n_total": 3406,
         "n_history": 648,
         "n_unknown_history": 2758,
@@ -16121,6 +16193,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ts",
         "n_total": 3,
         "n_history": 1,
         "n_unknown_history": 2,
@@ -16135,6 +16208,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "uk",
         "n_total": 183,
         "n_history": 43,
         "n_unknown_history": 140,
@@ -16149,6 +16223,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "unknown_or_undetermined",
         "n_total": 62279,
         "n_history": 18114,
         "n_unknown_history": 44165,
@@ -16163,6 +16238,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "ur",
         "n_total": 3,
         "n_history": 0,
         "n_unknown_history": 3,
@@ -16177,6 +16253,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "vi",
         "n_total": 2504,
         "n_history": 735,
         "n_unknown_history": 1769,
@@ -16191,6 +16268,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "xh",
         "n_total": 6,
         "n_history": 1,
         "n_unknown_history": 5,
@@ -16205,6 +16283,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "yo",
         "n_total": 83,
         "n_history": 17,
         "n_unknown_history": 66,
@@ -16219,6 +16298,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "zh",
         "n_total": 107466,
         "n_history": 20330,
         "n_unknown_history": 87136,
@@ -16233,6 +16313,7 @@
       },
       {
         "dimension": "language",
+        "stratum": "zu",
         "n_total": 1,
         "n_history": 0,
         "n_unknown_history": 1,
@@ -16247,6 +16328,7 @@
       },
       {
         "dimension": "location_class",
+        "stratum": "canonical",
         "n_total": 273721,
         "n_history": 272555,
         "n_unknown_history": 1166,
@@ -16261,6 +16343,7 @@
       },
       {
         "dimension": "location_class",
+        "stratum": "other",
         "n_total": 566322,
         "n_history": 64494,
         "n_unknown_history": 501828,
@@ -16275,6 +16358,7 @@
       },
       {
         "dimension": "location_class",
+        "stratum": "skills-dir",
         "n_total": 1037938,
         "n_history": 121088,
         "n_unknown_history": 916850,
@@ -16289,6 +16373,7 @@
       },
       {
         "dimension": "catalog_flag",
+        "stratum": "false",
         "n_total": 1759927,
         "n_history": 443908,
         "n_unknown_history": 1316019,
@@ -16303,6 +16388,7 @@
       },
       {
         "dimension": "catalog_flag",
+        "stratum": "true",
         "n_total": 118054,
         "n_history": 14229,
         "n_unknown_history": 103825,
@@ -16317,6 +16403,7 @@
       },
       {
         "dimension": "template_flag",
+        "stratum": "false",
         "n_total": 1689909,
         "n_history": 404360,
         "n_unknown_history": 1285549,
@@ -16331,6 +16418,7 @@
       },
       {
         "dimension": "template_flag",
+        "stratum": "true",
         "n_total": 188072,
         "n_history": 53777,
         "n_unknown_history": 134295,
@@ -16345,6 +16433,7 @@
       },
       {
         "dimension": "bulk_repo_flag",
+        "stratum": "false",
         "n_total": 966525,
         "n_history": 296896,
         "n_unknown_history": 669629,
@@ -16359,6 +16448,7 @@
       },
       {
         "dimension": "bulk_repo_flag",
+        "stratum": "true",
         "n_total": 911456,
         "n_history": 161241,
         "n_unknown_history": 750215,
@@ -16373,6 +16463,7 @@
       },
       {
         "dimension": "history_quality",
+        "stratum": "first_last_only_no_middle_events",
         "n_total": 154240,
         "n_history": 154240,
         "n_unknown_history": 0,
@@ -16387,6 +16478,7 @@
       },
       {
         "dimension": "history_quality",
+        "stratum": "single_commit_or_same_endpoints",
         "n_total": 303897,
         "n_history": 303897,
         "n_unknown_history": 0,
@@ -16401,6 +16493,7 @@
       },
       {
         "dimension": "history_quality",
+        "stratum": "unknown_history",
         "n_total": 1419844,
         "n_history": 0,
         "n_unknown_history": 1419844,
