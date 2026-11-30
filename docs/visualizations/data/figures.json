@@ -15064,37 +15064,48 @@
     ],
     "agreement": [
       {
-        "metric": "agree_both_confident"
+        "metric": "agree_both_confident",
+        "rate": 0.96782521
       },
       {
-        "metric": "agree_including_short"
+        "metric": "agree_including_short",
+        "rate": 0.96751176
       },
       {
-        "metric": "body_only_labeled"
+        "metric": "body_only_labeled",
+        "rate": 0.10392917
       },
       {
-        "metric": "body_unknown_or_undetermined"
+        "metric": "body_unknown_or_undetermined",
+        "rate": 0.03316274
       },
       {
-        "metric": "both_confident"
+        "metric": "both_confident",
+        "rate": 0.85853797
       },
       {
-        "metric": "both_labeled_including_short"
+        "metric": "both_labeled_including_short",
+        "rate": 0.86290809
       },
       {
-        "metric": "description_only_labeled"
+        "metric": "description_only_labeled",
+        "rate": 0.00342655
       },
       {
-        "metric": "description_unknown_or_undetermined"
+        "metric": "description_unknown_or_undetermined",
+        "rate": 0.13366536
       },
       {
-        "metric": "neither_labeled"
+        "metric": "neither_labeled",
+        "rate": 0.02973619
       },
       {
-        "metric": "paragraph_mixed_language"
+        "metric": "paragraph_mixed_language",
+        "rate": 0.25957762
       },
       {
-        "metric": "total_skills"
+        "metric": "total_skills",
+        "rate": 1.0
       }
     ]
   },

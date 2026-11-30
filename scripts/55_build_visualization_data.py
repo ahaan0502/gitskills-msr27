@@ -50,7 +50,7 @@ def main() -> None:
     data["e1"] = {
         "overall_language": numeric(csv_rows(ROOT / "e1_overall_language_shares.csv"), ("n_observations", "n_distinct_skills", "denominator", "share")),
         "cohort_language": numeric(csv_rows(ROOT / "e1_cohort_language_shares.csv"), ("n_observations", "n_distinct_skills", "denominator", "unknown_observations", "share", "unknown_share")),
-        "agreement": numeric(csv_rows(ROOT / "e1_description_body_agreement.csv"), ("n_units", "both_detected", "agreed", "agreement_rate")),
+        "agreement": numeric(csv_rows(ROOT / "e1_description_body_agreement.csv"), ("n_units", "both_detected", "agreed", "agreement_rate", "rate")),
     }
     data["e2"] = {
         "cohort_shares": numeric(csv_rows(ROOT / "e2_step6_summary.csv"), ("n_total", "n_history", "n_unknown_history", "creation_positive", "maintenance_positive", "creation_share_history", "creation_share_all", "maintenance_share_history", "maintenance_share_all", "maintenance_any_share_history", "maintenance_any_share_all")),
