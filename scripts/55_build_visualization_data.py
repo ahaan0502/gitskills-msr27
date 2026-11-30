@@ -26,7 +26,7 @@ def numeric(rows: list[dict[str, object]], fields: tuple[str, ...]) -> list[dict
             if key in fields:
                 try: item[key] = float(value) if "." in value else int(value)
                 except (ValueError, TypeError): item[key] = value
-            elif key in ("cohort", "left_cohort", "right_cohort", "unit", "language", "metric", "sensitivity", "population", "growth_category", "bound", "signal", "experiment", "outcome", "direction", "term_family"):
+            elif key in ("cohort", "left_cohort", "right_cohort", "location_class", "dimension", "unit", "language", "metric", "sensitivity", "population", "growth_category", "bound", "signal", "experiment", "outcome", "direction", "term_family"):
                 item[key] = value
         out.append(item)
     return out
