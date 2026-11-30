@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitSkills MSR 2027 — Results explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">CS 520 · MSR 2027 Mining Challenge</p>
+      <h1>GitSkills results explorer</h1>
+      <p class="lede">Interactive, aggregate-only figures from experiments E0–E6. The site contains no skill text, repository names, author identities, raw commit messages, or identifying n-grams.</p>
+      <nav id="nav"></nav>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <div id="loading" class="notice">Loading aggregate figures…</div>
+  </main>
+  <footer class="wrap footer">GitSkills · double-anonymous aggregate reporting · <a href="../README.md">project documentation</a></footer>
+  <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -11,7 +11,9 @@ The workflow is deliberately staged:
 - E0 establishes the dataset snapshot, parser parity, date-coverage audit, distinct-content table, and reusable repository/content signals.
 - E1 measures the natural-language distribution of descriptions, body prose, and paragraphs, including cohort, copy-frequency, and repository-flag sensitivities.
 - E2 estimates explicit agent authorship and maintenance signals, separately for creation and later observed events, with history-coverage and repository-concentration sensitivities.
-- E3, E4, and E5 primary analyses are complete; E6 is planned as the project-plan integration analysis with stratified E3-E5 reruns and cohort regressions.
+- E3, E4, and E5 primary analyses are complete; E6 is complete as the project-plan integration analysis with stratified E3-E5 reruns and cohort regressions.
+
+An aggregate-only interactive results explorer is available at [the D3 visualization site](docs/visualizations/index.html) and is designed for GitHub Pages hosting.
 
 ## Research questions
 

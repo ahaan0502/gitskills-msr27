@@ -1,6 +1,6 @@
 # CS 520 project documentation
 
-Experiment plans and execution records are in [experiments](experiments/). Committed result summaries are in [results](results/). Generated datasets and derived outputs remain ignored under `data/` and `outputs/`.
+Experiment plans and execution records are in [experiments](experiments/). Committed result summaries are in [results](results/). Generated datasets and derived outputs remain ignored under `data/` and `outputs/`. The aggregate-only D3 results explorer is in [visualizations](visualizations/index.html).
 
 | Experiment | Plan/execution | Results |
 | --- | --- | --- |
