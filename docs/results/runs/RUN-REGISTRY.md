@@ -17,8 +17,17 @@ Examples include `E3-r01-primary` and `E3-r02-e6-stratified`. An E6 rerun keeps 
 | `E3-r01-primary` | E3 | Primary structural convergence analysis | — | complete | [run record](E3-r01-primary.md) |
 | `E4-r01-primary` | E4 | Primary phrasing convergence analysis | — | complete | [run record](E4-r01-primary.md) |
 | `E5-r01-primary` | E5 | Primary topic coverage and semantic-diversity analysis | — | Primary body-prose analysis complete; deferred sensitivities documented | [run record](E5-r01-primary.md) |
+| `E3-r02-e6-authorship` | E3 | E6 authorship-stratified structural rerun | E3-r01-primary | complete | [run record](E3-r02-e6-authorship.md) |
+| `E3-r03-e6-language` | E3 | E6 language-stratified structural rerun | E3-r01-primary | complete | [run record](E3-r03-e6-language.md) |
+| `E3-r04-e6-joint` | E3 | E6 joint authorship/language structural rerun and regression | E3-r01-primary | complete | [run record](E3-r04-e6-joint.md) |
+| `E4-r02-e6-authorship` | E4 | E6 authorship-stratified phrasing rerun | E4-r01-primary | complete | [run record](E4-r02-e6-authorship.md) |
+| `E4-r03-e6-language` | E4 | E6 language-stratified phrasing rerun | E4-r01-primary | complete | [run record](E4-r03-e6-language.md) |
+| `E4-r04-e6-joint` | E4 | E6 joint authorship/language phrasing rerun and regression | E4-r01-primary | complete | [run record](E4-r04-e6-joint.md) |
+| `E5-r02-e6-authorship` | E5 | E6 authorship-stratified semantic rerun | E5-r01-primary | complete | [run record](E5-r02-e6-authorship.md) |
+| `E5-r03-e6-language` | E5 | E6 language-stratified semantic rerun | E5-r01-primary | complete | [run record](E5-r03-e6-language.md) |
+| `E5-r04-e6-joint` | E5 | E6 joint authorship/language semantic rerun and regression | E5-r01-primary | complete | [run record](E5-r04-e6-joint.md) |
 
-The E6-triggered reruns will receive new IDs when E6 is approved and scheduled, for example `E3-r02-e6-stratified`, `E4-r02-e6-stratified`, and `E5-r02-e6-stratified`. They will record the corresponding primary run as `Parent run` and will never overwrite it.
+The nine E6-triggered reruns above retain distinct IDs, record their corresponding primary runs as parents, and never overwrite those primary runs.
 
 ## Run rules
 
