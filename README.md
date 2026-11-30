@@ -1,6 +1,6 @@
 # GitSkills MSR 2027 Mining Challenge
 
-CS 520 project repository for studying agent skill files mined from GitHub. The project uses the GitSkills dataset and follows the staged experiment plan in the project-plan PDF. The repository contains code and pushable documentation; the dataset and large generated artifacts are downloaded locally and ignored.
+CS 520 project repository for studying agent skill files mined from GitHub. The project uses the GitSkills dataset and follows the staged experiment plan in the project-plan PDF. The repository contains code and pushable documentation; the dataset and large generated artifacts are downloaded locally and ignored. Documentation and visualizations can be found [here](https://ahaan0502.github.io/gitskills-msr27/).
 
 ## Project goals
 
