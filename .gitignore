@@ -8,6 +8,11 @@ outputs/*.duckdb
 *.db
 *.zip
 
+# The visualization site contains a committed aggregate snapshot, not raw data.
+!docs/visualizations/
+!docs/visualizations/data/
+!docs/visualizations/data/figures.json
+
 # Python
 __pycache__/
 *.pyc
