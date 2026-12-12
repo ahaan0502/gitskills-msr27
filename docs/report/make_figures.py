@@ -1,7 +1,7 @@
 """Build the report's figures from docs/visualizations/data/figures.json.
 
-Usage (from the repo root):  python report/make_figures.py
-Writes report/figures/*.pdf. All values come from committed aggregate outputs.
+Usage (from the repo root):  python docs/report/make_figures.py
+Writes docs/report/figures/*.pdf. All values come from committed aggregate outputs.
 """
 import json
 import math
@@ -12,8 +12,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "report" / "figures"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs" / "report" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 D = json.loads((ROOT / "docs/visualizations/data/figures.json").read_text())
 
