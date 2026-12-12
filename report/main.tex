@@ -1,0 +1,284 @@
+\documentclass[11pt,letterpaper,twocolumn]{article}
+% Course rules: 11pt main text, 1-inch margins, letter paper, <= 10 pages excluding references/appendices.
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\sisetup{group-separator={,},group-minimum-digits=4}
+
+% Remove every \todo before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Is \texttt{SKILL.md} Becoming a Genre?\\[2pt]
+\large Convergence, Authorship, and Language in 1.9 Million Agent Skills}
+\author{Toby Adams \qquad Tyler Rafferty \qquad Ahaan Singh\\[2pt]
+\small CS 520, Fall 2026 --- MSR 2027 Mining Challenge (GitSkills)}
+\date{December 2026}
+
+\setlength{\columnsep}{0.25in}
+\emergencystretch=1.5em % avoids text spilling past the narrow columns
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent skills are \texttt{SKILL.md} files that tell an AI coding agent how to do a task. They first appeared in October 2025 and have since spread across GitHub. Using the GitSkills dataset (3.8M files, 1.88M after removing exact copies), we ask whether new skills are starting to look alike, how many involve AI agents, and what languages they are written in. Most skills are in English (83.8\% of bodies), and at least 32.5\% of skills with commit history carry a sign of agent involvement when created. Between October 2025 and July 2026, skills lost headings and code blocks and became much more instruction-like, but their layouts and topics stayed diverse. We found little evidence that these trends differ by authorship or language. Skills are converging in style, not in format.
+\end{abstract}
+
+\section{Introduction}
+
+Coding agents such as Claude Code, Codex and Cursor increasingly read instructions written just for them. An \emph{agent skill} is a folder containing a \texttt{SKILL.md} file~\cite{agentskillsspec}. The file starts with a name and a short description, followed by a body of instructions. An agent reads the descriptions first and opens the full body only when a skill looks relevant to its task.
+
+The format was published in October 2025. By July 2026, the GitSkills dataset~\cite{gitskills2027} contained 3,797,117 skill files from 282,200 repositories. Skills are an interesting thing to study because they are mostly plain writing, they are copied freely between projects, and some are probably written by the same agents that read them.
+
+This raises the question of whether \texttt{SKILL.md} is turning into its own genre, with a standard look and style. We ask two research questions, both taken from the MSR 2027 Mining Challenge~\cite{msr2027challenge}:
+
+\begin{description}[leftmargin=1.2em]
+\item[RQ1 (Convergence).] Are newly written skills becoming more alike over time in structure, phrasing and topic?
+\item[RQ2 (Authorship and language).] How many skills do agents create or maintain, and in what languages are skills written?
+\end{description}
+
+The questions are connected. If agents write many of the skills, then skills could be becoming more alike \emph{because} agents write them. Our last experiment checks for this.
+
+\paragraph{Main findings.}
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Style is converging.} The share of English skills using direct commands rose from 47.4\% to 79.4\%.
+\item \textbf{Format and topic are not.} Exact layout matches are rare, and skills cover a wide range of topics in every month.
+\item \textbf{Agents are involved in at least a third of skills.} Among skills with commit history, 32.5\% show agent involvement at creation, and 36.7\% at either their first or last commit.
+\item \textbf{Most skills are in English,} but about one in eight is in another language, led by Chinese.
+\item \textbf{The trends are not limited to one group.} Only 2 of 66 tests for differences by authorship and language were significant.
+\end{itemize}
+
+Our code is available at \url{https://github.com/ahaan0502/gitskills-msr27}.
+
+\section{Methodology}
+
+We ran seven experiments, E0 through E6 (Table~\ref{tab:pipeline}). E0 builds one clean table of skills, E1 and E2 answer RQ2, E3 through E5 answer RQ1, and E6 connects the two.
+
+\begin{table*}[t]
+\centering\small
+\caption{Experiments, the question each serves, and the number of data points it uses.}
+\label{tab:pipeline}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Exp. & RQ & What it does & Data points \\
+\midrule
+E0 & both & Parse front matter/body, date skills, flag reuse & 3,797,117 files $\to$ 1,877,981 distinct \\
+E1 & RQ2 & Detect language of description, body, paragraphs & 1,877,981 skills; 85.8M paragraphs \\
+E2 & RQ2 & Explicit agent markers at first/last commit & 458,137 skills with history \\
+E3 & RQ1 & Structure: size, headings, blocks, templates & 457,985 dated skills \\
+E4 & RQ1 & Phrasing: length, TTR, $n$-grams, style cues & 457,985 dated skills \\
+E5 & RQ1 & Embeddings, $k$-means clusters, semantic distance & 12,630 sampled; 453,024 assigned \\
+E6 & both & E3--E5 split by authorship and language; regressions & 243 cohort $\times$ stratum cells \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{E0: Preparing the data}
+
+\paragraph{Removing copies.} We used a fixed version of GitSkills (revision \texttt{ebab174}) and split each file into its name, description and body. About half of the files are exact copies. Since we care about what people write rather than what gets copied, we kept one row per unique file, leaving 1,877,981 skills. To check our parser, we compared it with the dataset's own fields on a 13,000-skill sample. They agreed at least 99\% of the time on every field.
+
+\paragraph{Assigning dates.} We dated each skill by its first commit and grouped skills by month into ten \emph{cohorts}, from October 2025 to July 2026. Only 457,985 skills have a usable date. The cohorts grow from 1,265 skills in October 2025 to 86,254 in May 2026, and July 2026 is a partial month.
+
+\paragraph{Checking for reuse.} A few large repositories could distort the results, so we flagged three kinds of skills: those from skill catalogs, those with near-identical text in at least five repositories, and those in repositories with 50 or more skills. We then repeated the E1--E4 analyses with (1) copies included, (2) at most 50 skills per repository, and (3) flagged skills removed.
+
+\subsection{RQ2: Language and authorship}
+
+\paragraph{E1: Language.} We ran the Lingua language detector~\cite{lingua}, which covers 75 languages, on each skill's description and body separately. Headings and code were removed from the body first. When the detector was unsure, we recorded the language as unknown instead of guessing.
+
+\paragraph{E2: Agent authorship.} For the 458,137 skills with commit history, we looked for explicit signs of an agent in the first and last commits. These include bot accounts, phrases like ``generated by,'' and \texttt{Co-Authored-By} lines, as well as statements in the skill itself. The first commit tells us about creation and the last about maintenance. A skill with no marker is not necessarily human-written, since people often commit agent-written work under their own name. Our numbers are therefore a minimum.
+
+\subsection{RQ1: Convergence}
+
+\paragraph{E3: Structure.} We measured each skill's length, headings, code blocks, lists and tables. We also recorded its \emph{template}, meaning the order of its blocks (such as heading, paragraph, list). For each month, we calculated the \emph{effective number of templates}, which is how many equally common templates would give the same variety. Since larger months naturally have more templates, we divide this by the number of skills. We also compared skills between months using equal samples of 100 per month.
+
+\paragraph{E4: Phrasing.} We measured text length and vocabulary variety using the type-token ratio (TTR), which is unique words divided by total words. We also tracked which short phrases became more or less common. For English skills, we checked for \emph{imperative cues}, meaning sentences that start with a command such as ``Run,'' and for second-person words such as ``you.''
+
+\paragraph{E5: Topics.} Two skills can use different words and still mean the same thing, so we also compared meaning. We used a multilingual language model~\cite{reimers2020multilingual} to turn each skill's body into an \emph{embedding}, a list of 384 numbers in which similar meanings get similar values. We sampled 1,263 skills from each month so that large months would not dominate, then measured two things. The first is the average cosine distance between skills in a month, where a lower distance means the skills are more alike. The second is how spread out skills are across 64 groups found with $k$-means clustering~\cite{sculley2010kmeans}. If skills were converging, both the distance and the spread would shrink.
+
+\subsection{E6: Connecting the two questions}
+
+E6 repeats E3--E5 split by authorship and language to see whether one group is driving the trends. We grouped skills by month, authorship and language, keeping groups with at least 30 skills. We then ran one weighted regression each for length (E3), vocabulary (E4) and topic spread (E5). Each regression has 22 terms that test whether the trend over time differs between groups, and we corrected for running many tests at once~\cite{benjamini1995fdr}.
+
+\section{Results}
+
+\subsection{Language (E1)}
+
+\begin{table}[t]
+\centering\small
+\caption{Language shares of 1,877,981 distinct skills (Lingua 2.2.0). Description and body are detected independently.}
+\label{tab:lang}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Language & Description & Body prose \\
+\midrule
+English & 75.9\% & 83.8\% \\
+Chinese & 4.6\% & 5.7\% \\
+Japanese & 1.3\% & 1.6\% \\
+German & 1.5\% & 1.5\% \\
+Portuguese & 0.8\% & 1.0\% \\
+Korean & 0.8\% & 1.0\% \\
+Unknown / undetermined & 13.4\% & 3.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most skills are in English (Table~\ref{tab:lang}). About 12.9\% of bodies are in another identified language, with Chinese the most common at 5.7\%. Among dated skills, the English share of bodies falls from 90.9\% in the first month to 80.8\% in the last, so the ecosystem is becoming somewhat more multilingual. Descriptions have more unknowns than bodies, mainly because 172,581 skills have no description.
+
+When both parts had a known language, they matched 96.8\% of the time. The most common mismatch was an English description with a Chinese body (16,633 skills). Counting copies raises the English share of bodies to 88.3\%, which means English skills are copied more often.
+
+\emph{Do these results make sense?} In a check of 301 texts, 97.3\% of the detector's labels were confirmed (95\% CI 94.8--98.6\%). However, the labels were pre-filled with the detector's answer, so the true accuracy may be lower.
+
+\subsection{Agent authorship (E2)}
+
+Among skills with commit history, 32.5\% have an agent marker at creation, 33.5\% at their last commit, and 36.7\% at either. Most markers are \texttt{Co-Authored-By} lines, and bot accounts are rare (4,630 first commits). The share at creation changes from month to month with no steady trend, ranging from 29.6\% in February 2026 to 40.9\% in July 2026 (Figure~\ref{fig:trends}c).
+
+Flagged skills are less likely to have markers, and removing them raises the share at creation to 35.8\%. Including copies lowers it to 29.8\%. Across these checks, the answer stays at roughly a third.
+
+\emph{Do these results make sense?} Most co-author lines do not prove that an agent wrote the whole skill, so we read this as agent \emph{involvement}. As a second check, we searched the original commit data for specific AI tools in co-author lines, commit footers and bot accounts. This stricter search found agents in 30.6\% of skills at creation, close to our main estimate. Of those, 94.8\% named Claude.
+
+\subsection{Structure (E3)}
+
+\begin{table*}[t]
+\centering\small
+\caption{Cohort trends, October 2025 vs.\ July 2026 (partial). Dated distinct skills; style cues on English-eligible skills only.}
+\label{tab:rq1}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+& Measure & Oct 2025 & Jul 2026 \\
+\midrule
+& Skills in cohort & 1,265 & 41,664 \\
+\midrule
+Structure (E3) & Median body size (characters) & 7,935 & 5,141 \\
+& Median headings & 21 & 9 \\
+& Skills with code blocks & 85.1\% & 66.4\% \\
+& Skills with tables & 19.5\% & 40.6\% \\
+& Template entropy $H$ (bits) & 10.2 & 14.9 \\
+& Effective templates $2^H$ & 1,168 & 31,534 \\
+& Effective templates / cohort size & 0.92 & 0.76 \\
+& Top-template share & 0.6\% & 0.3\% \\
+\midrule
+Phrasing (E4) & Median description length (tokens) & 30 & 41 \\
+& Median description TTR & 0.887 & 0.844 \\
+& Median body length (tokens) & 420 & 497 \\
+& Median body TTR & 0.500 & 0.506 \\
+& Bodies with imperative cues & 47.4\% & 79.4\% \\
+& Bodies addressing ``you'' & 52.2\% & 58.6\% \\
+& Exact duplicate bodies & 2.1\% & 4.3\% \\
+\midrule
+Semantics (E5) & Mean within-cohort cosine distance & 0.58 & 0.60 \\
+& Normalized cluster entropy ($k{=}64$) & 0.92 & 0.89 \\
+& Clusters covering 80\% & 31 & 30 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_structure.pdf}
+\caption{Structure by monthly cohort (E3). (a) Median body size falls by a third, with a low in February 2026. (b) Code blocks become less common and tables more common. (c) Effective number of templates divided by cohort size: diversity stays high but drifts down, with a sharp drop in February 2026. * July 2026 is partial.}
+\label{fig:structure}
+\end{figure*}
+
+Newer skills are smaller and flatter (Table~\ref{tab:rq1}, Figure~\ref{fig:structure}). The median body fell from 7,935 to 5,141 characters, and the median number of headings fell from 21 to 9. Code blocks became less common (85.1\% to 66.4\%), while tables doubled (19.5\% to 40.6\%). The drop in size and headings also appears with copies included, with a cap on each repository, and with flagged skills removed.
+
+However, skills are not settling on one layout. Exact template matches between months are very rare (0.03\% of sampled pairs), and skills from October and July are no more alike than usual. The number of templates per skill did fall from 0.92 to 0.76, so layouts are slightly less varied than before, but they remain very diverse. The exception is February 2026, when a single template made up 14.2\% of skills.
+
+\subsection{Phrasing (E4)}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_trends.pdf}
+\caption{(a) Share of English skill bodies with imperative and second-person cues (E4). (b) Semantic diversity in equal-sized cohort samples (E5): normalized entropy over 64 clusters and mean pairwise cosine distance. (c) Share of skills with history carrying an explicit agent marker at creation, with Wilson 95\% intervals (E2). * July 2026 is partial.}
+\label{fig:trends}
+\end{figure*}
+
+The clearest change is in style. The share of English bodies with imperative cues rose from 47.4\% to 79.4\%, and the share addressing the reader as ``you'' rose from 52.2\% to 58.6\% (Figure~\ref{fig:trends}a). Skills increasingly read like direct orders to an agent.
+
+There are also signs of shared wording. Exact duplicate bodies, after ignoring differences such as capitalization, doubled from 2.1\% to 4.3\%. Among the common phrases we tracked, 48,118 became more common and only 2,247 became less common. Vocabulary is not shrinking, though: body TTR barely moved (0.500 to 0.506). Description TTR fell, but descriptions also got longer, and longer texts naturally repeat more words.
+
+One result looks odd at first: the body has fewer \emph{characters} (E3), but its prose has more \emph{words} (420 to 497). The difference is that E3 measures the whole body, while E4 measures only prose. This suggests that skills shrank by losing code and other formatting, not by losing explanation.
+
+\subsection{Topics (E5)}
+
+Skills are not becoming more alike in meaning (Figure~\ref{fig:trends}b). The average distance between skills in the same month was 0.58 in October 2025, peaked at 0.66 in March 2026, and ended at 0.60. Every month needed 30--35 of the 64 clusters to cover 80\% of its skills, so no month is dominated by a few topics.
+
+Individual topics did rise and fall. Of the 64 clusters, 5 grew, 9 shrank, 5 stayed steady, and 45 were mixed or too small to call. In other words, the mix of topics is changing, but it is not narrowing.
+
+\emph{Do these results make sense?} The clusters change noticeably with the random seed (adjusted Rand index of 0.27--0.28, where 1 means identical), so we do not interpret individual clusters as real topics. The distance measure does not depend on clustering and leads to the same conclusion.
+
+\subsection{Do trends differ by authorship or language? (E6)}
+
+\begin{table*}[t]
+\centering\small
+\caption{E6 joint regressions over cohort $\times$ authorship $\times$ language cells ($n \geq 30$). Interaction terms are cohort $\times$ authorship $\times$ language; FDR = Benjamini--Hochberg at 0.05.}
+\label{tab:e6}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+Exp. & Outcome & Cells & Weighted $R^2$ & Terms (+/$-$) & FDR-significant \\
+\midrule
+E3 & Mean body words & 243 & 0.778 & 10 / 12 & 0 of 22 \\
+E4 & Mean body TTR & 237 & 0.976 & 3 / 19 & 0 of 22 \\
+E5 & Normalized cluster entropy & 243 & 0.899 & 19 / 3 & 2 of 22 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+If agents were driving the changes, we would expect different trends in agent-marked skills. We found little sign of this (Table~\ref{tab:e6}). Only 2 of the 66 terms were significant, both in the topic model. The direction of the remaining terms was also inconsistent: mostly negative for vocabulary, mostly positive for topics, and evenly mixed for length. The trends therefore do not appear to belong to one group.
+
+\section{Discussion}
+
+\subsection{What the results mean}
+
+So, is \texttt{SKILL.md} becoming a genre? In style, yes. Skills increasingly speak to the agent in direct commands, with fewer headings and less code. This fits how they are used: an agent has limited room to read and needs to know what to do. In format and topic, no. There is no standard template, and skills cover as wide a range of subjects as before.
+
+We expected that heavy agent involvement might make skills more uniform. Instead, agents are involved in at least a third of skills, yet we saw little difference in trends between skills with and without markers. One explanation is that everyone is picking up the same habits. Another is that many unmarked skills were also written with agents, which would hide any difference. Our data cannot separate these two.
+
+\subsection{The February 2026 spike}
+
+February 2026 stands out in several measures at once. One template suddenly covers 14.2\% of skills, the median body drops to its lowest point (3,241 characters), and the agent-marker share reaches its low. This looks like a large batch of near-identical skills added at once, perhaps by a tool that generates them. It remains after we limit large repositories and remove flagged skills, so we do not yet know the source.
+
+\subsection{Limitations}\label{sec:threats}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Most skills have no date.} Only 24.4\% could be used to study change over time. These heavily over-represent skills stored in the standard location (99.6\% have history, compared with under 12\% elsewhere), so our trends may not apply to all skills.
+\item \textbf{Agent markers miss a lot.} Agent work committed without a marker is invisible to us. On the other hand, a co-author line shows only that an agent helped.
+\item \textbf{Our style measures are simple.} Imperative cues come from a fixed list of English verbs, so they miss some commands and do not cover other languages.
+\item \textbf{Only exact copies were removed.} A copy with one word changed still counts as a new skill. We also did not repeat E5 with copies included.
+\item \textbf{E6 shows association, not cause.} It compares group averages, so it cannot prove what is or is not driving the trends.
+\end{itemize}
+
+\subsection{Lessons learned}
+
+The biggest lesson was to decide early what counts as one data point. With half of the files being copies, counting files instead of unique skills would have changed many of our numbers. The second was to plan for scale. Simple scripts often stalled or ran out of memory on 1.9 million skills. When our free GPU time ran out during E5, we split the work into 16 pieces that could be stopped and resumed, which took about 3.8 hours on a regular CPU.
+
+\section{Conclusion}
+
+We studied 1.88 million agent skills to see whether \texttt{SKILL.md} is becoming a genre. Most skills are in English, and at least a third of those with commit history involve an AI agent. Over ten months, skills became flatter and much more instruction-like, but their layouts and topics stayed diverse. Skills are converging in style, not in format.
+
+Next steps would be to find the source of the February 2026 spike, to better detect agent-written skills that have no marker, and to test whether more instruction-like skills are copied more often.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Contributions Statement}
+\begin{itemize}
+\item \textbf{Toby Adams:} \todo{describe contributions}
+\item \textbf{Tyler Rafferty:} \todo{describe contributions}
+\item \textbf{Ahaan Singh:} \todo{describe contributions}
+\end{itemize}
+
+\end{document}
