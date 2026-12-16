@@ -287,10 +287,32 @@ Next steps would be to find the source of the February 2026 spike, to better det
 
 \appendix
 \section{Contributions Statement}
+
+All three members contributed to the code, the slides and the report. Each member was primarily responsible for the parts listed below. We wrote some of the code by pair programming, and the paired work on E2 and E3 was committed from Ahaan's account.
+
+\paragraph{Ahaan Singh (primarily code and experiments)}
 \begin{itemize}
-\item \textbf{Toby Adams:} \todo{describe contributions}
-\item \textbf{Tyler Rafferty:} \todo{describe contributions}
-\item \textbf{Ahaan Singh:} \todo{describe contributions}
+\item Built the E0 data pipeline: the dataset download, the \texttt{SKILL.md} parser, the shared skills table, and the catalog and template flags.
+\item Wrote and ran the scripts for language (E1), phrasing (E4) and topics (E5), including the resumable embedding pipeline.
+\item Pair programmed the agent authorship analysis (E2) with Tyler and the structure analysis (E3) with Toby.
+\item Implemented the E6 reruns by authorship and language, and the regressions.
+\item Wrote the experiment documentation and built the visualization website.
+\item Contributed to the slides and the report.
+\end{itemize}
+
+\paragraph{Toby Adams (primarily slides)}
+\begin{itemize}
+\item Led the preparation of the mid-project and final presentation slides, which cover the research questions, the experiment design, the E1--E6 results and the threats to validity.
+\item Pair programmed the structure analysis (E3) with Ahaan, which measures size, headings and templates across monthly cohorts.
+\item Contributed to the report.
+\end{itemize}
+
+\paragraph{Tyler Rafferty (primarily report)}
+\begin{itemize}
+\item Led the writing of the report, including the Related Work section, and compiled and corrected the references.
+\item Wrote the script that generates the structure and trends figures (Figures~\ref{fig:structure} and~\ref{fig:trends}).
+\item Pair programmed the agent authorship analysis (E2) with Ahaan, which estimates how many skills agents create or maintain from explicit commit markers.
+\item Contributed to the slides.
 \end{itemize}
 
 \end{document}
