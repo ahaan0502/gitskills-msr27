@@ -63,6 +63,18 @@ The questions are connected. If agents write many of the skills, then skills cou
 
 Our code is available at \url{https://github.com/ahaan0502/gitskills-msr27}.
 
+\section{Related Work}\label{sec:related}
+
+\paragraph{Instruction files for agents.} Before skills, developers were already steering agents with files such as \texttt{CLAUDE.md} and \texttt{AGENTS.md}. A study of 253 \texttt{CLAUDE.md} files found that they usually have one main heading with several subsections, and mostly contain commands, implementation notes and architecture~\cite{chatlatanagulchai2025manifests}. A larger study of 2,303 context files found that they change often, through small additions~\cite{chatlatanagulchai2025agentreadmes}. Those files describe one project, while a skill describes one task and can be copied anywhere. GitSkills~\cite{gitskills2027} is the dataset that makes skills possible to study at scale. We add a month-by-month look at how their writing is changing.
+
+\paragraph{Documentation.} Skills also resemble README files. Prana et al.~\cite{prana2019readme} sorted the sections of GitHub READMEs into categories by content. We also look at how documents are built, but we measure layout instead of labeling content, and our documents are written for an agent to read.
+
+\paragraph{Detecting automated authors.} Dey et al.~\cite{dey2020bots} detect bots that commit code using author names, commit messages and the files changed, and Golzadeh et al.~\cite{golzadeh2021bots} detect bots from issue and pull request comments. Coding agents are now active on GitHub too: the AIDev dataset contains over 456,000 pull requests from five of them~\cite{li2025aidev}. Agents are harder to spot than bots when their work is committed under a person's account. This is why E2 counts only explicit markers and reports a minimum.
+
+\paragraph{AI and similar writing.} Padmakumar and He~\cite{padmakumar2024homogenization} found that essays written with InstructGPT were more alike than essays written without help, although the base GPT-3 model did not have this effect. Other studies track AI use in scientific papers through changes in word use~\cite{liang2024mapping,kobak2025excess}. These results motivate RQ1 and E6: if agents write many skills, skills might become more alike too. We test this separately for structure, phrasing and topic, since writing can converge in one and not the others.
+
+\paragraph{Copying on GitHub.} Lopes et al.~\cite{lopes2017dejavu} found that about 70\% of the code files they studied on GitHub were copies of other files, and Gharehyazie et al.~\cite{gharehyazie2017reuse} found that copying between projects is common. Skills are similar, with about half being exact copies. Copies would make skills look more alike than they are, so we count each unique file once.
+
 \section{Methodology}
 
 We ran seven experiments, E0 through E6 (Table~\ref{tab:pipeline}). E0 builds one clean table of skills, E1 and E2 answer RQ2, E3 through E5 answer RQ1, and E6 connects the two.
